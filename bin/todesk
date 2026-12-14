@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+# The packaged terminal launcher returns immediately. GNOME tracks the foreground process.
+if [ "${1-}" != "--foreground" ]; then
+    "$0" --foreground "$@" &
+    exit 0
+fi
+shift
+
+# ToDesk keeps directory handles after inspecting file-manager clipboard selections.
+# A read-only empty mount hides automatic USB mounts from this client only.
+media_dir="/media/$(/usr/bin/id -un)"
+if [ ! -d "$media_dir" ]; then
+    media_dir=/media
+fi
+
+exec /usr/bin/bwrap --dev-bind / / \
+    --perms 0555 --tmpfs "$media_dir" --remount-ro "$media_dir" \
+    --setenv LIBVA_DRIVER_NAME iHD --setenv LIBVA_DRIVERS_PATH /opt/todesk/bin \
+    -- /opt/todesk/bin/ToDesk "$@"

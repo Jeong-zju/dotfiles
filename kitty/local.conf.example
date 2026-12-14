@@ -1,0 +1,5 @@
+# 将需要的行放在 ~/.config/kitty/local.conf，重启 kitty 后生效。
+# font_family monospace
+# font_size 12.0
+# background_opacity 1.0
+# env KITTY_HUB_PROJECTS=/path/to/projects

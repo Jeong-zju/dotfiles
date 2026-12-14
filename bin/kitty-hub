@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+export PATH="$HOME/.local/kitty.app/bin:$HOME/.local/bin:$PATH"
+exec /usr/bin/python3 "$HOME/.config/kitty/hub/kitty_hub.py" "$@"

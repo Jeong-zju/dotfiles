@@ -1,0 +1,18 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=kitty Workbench
+Name[zh_CN]=kitty 工作台
+GenericName=Terminal emulator
+Comment=Terminal with a persistent workbench and mouse-driven splits
+Comment[zh_CN]=带常驻工作台和鼠标分屏的终端
+TryExec=@HOME@/.local/bin/kitty-workbench
+Exec="@HOME@/.local/bin/kitty-workbench"
+Icon=kitty
+Categories=System;TerminalEmulator;
+StartupNotify=true
+X-TerminalArgExec=--
+X-TerminalArgTitle=--title
+X-TerminalArgAppId=--class
+X-TerminalArgDir=--working-directory
+X-TerminalArgHold=--hold

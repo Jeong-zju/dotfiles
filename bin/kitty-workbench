@@ -1,0 +1,11 @@
+#!/bin/sh
+# IBus needs to be selected before kitty initializes its X11 backend.
+set -eu
+export GLFW_IM_MODULE="${GLFW_IM_MODULE:-ibus}"
+export KITTY_CONFIG_DIRECTORY="$HOME/.config/kitty"
+export PATH="$HOME/.local/kitty.app/bin:$HOME/.local/bin:$PATH"
+if ! command -v kitty >/dev/null || ! command -v kitten >/dev/null; then
+    echo "需要 kitty 和 kitten，请检查 PATH 或 ~/.local/kitty.app/bin" >&2
+    exit 1
+fi
+exec kitty "$@"

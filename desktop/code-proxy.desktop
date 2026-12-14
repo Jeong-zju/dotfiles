@@ -1,0 +1,19 @@
+[Desktop Entry]
+Name=Visual Studio Code (Proxy)
+Comment=Launch Visual Studio Code with a process-local proxy
+GenericName=Text Editor
+Exec="@HOME@/.local/bin/code-proxy" %F
+Icon=vscode
+Type=Application
+StartupNotify=false
+StartupWMClass=Code
+Categories=Development;IDE;
+MimeType=application/x-code-workspace;
+Actions=new-empty-window;
+Keywords=vscode;
+
+[Desktop Action new-empty-window]
+Name=New Empty Window
+Name[zh_CN]=新建空窗口
+Exec="@HOME@/.local/bin/code-proxy" --new-window %F
+Icon=vscode

@@ -1,0 +1,12 @@
+[Unit]
+Description=Read-only Codex app server version and health check
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 %h/.local/lib/codex-check/check_updates.py
+TimeoutStartSec=100
+UMask=0077
+Nice=10
+NoNewPrivileges=true

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=CrossPaste
+Comment=Cross-device clipboard synchronization
+Exec="@HOME@/.local/opt/crosspaste/bin/crosspaste" %U
+Icon=@HOME@/.local/opt/crosspaste/share/icons/hicolor/256x256/apps/crosspaste.png
+Categories=Utility;
+MimeType=x-scheme-handler/crosspaste;
+StartupWMClass=com-crosspaste-CrossPaste
+Terminal=false

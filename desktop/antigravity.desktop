@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Google Antigravity
+Exec="@HOME@/.local/bin/antigravity" %u
+TryExec=@HOME@/.local/bin/antigravity
+Icon=@HOME@/.local/share/icons/hicolor/512x512/apps/antigravity.png
+Terminal=false
+Categories=Development;
+MimeType=x-scheme-handler/antigravity;
+StartupWMClass=antigravity

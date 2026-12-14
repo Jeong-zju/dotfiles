@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /usr/bin/python3 "$HOME/.local/lib/codex-check/check_updates.py" --notify "$@"

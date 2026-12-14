@@ -1,0 +1,5 @@
+new_tab 工作台
+launch --window-title=kitty工作台 --var=hub_resident=1 --allow-remote-control --remote-control-password '"" launch' --watcher "@HOME@/.config/kitty/hub/resident.py" "@HOME@/.local/bin/kitty-hub" --resident
+new_tab 终端
+launch --var=hub_shell=1
+focus_tab 0

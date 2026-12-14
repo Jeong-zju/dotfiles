@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Isolate state, PATH and OpenSSH from the developer's login environment.
+set -euo pipefail
+cd -- "$(dirname -- "$0")/.."
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+mkdir -p "$scratch/home" "$scratch/bin"
+cat > "$scratch/bin/ssh" <<'SH'
+#!/bin/sh
+# Read expanded options only. Tests with custom configs supply their own stub.
+[ "$1" = -G ] || exit 1
+exec /usr/bin/ssh -F /dev/null "$@"
+SH
+chmod +x "$scratch/bin/ssh"
+test_path="$scratch/bin:/usr/bin:/bin"
+if [[ -x $HOME/.local/kitty.app/bin/kitty ]]; then
+    test_path="$scratch/bin:$HOME/.local/kitty.app/bin:/usr/bin:/bin"
+elif command -v kitty >/dev/null; then
+    test_path="$scratch/bin:$(dirname -- "$(command -v kitty)"):/usr/bin:/bin"
+fi
+for suite in kitty/hub/tests tests; do
+    env -i HOME="$scratch/home" LANG=C.UTF-8 TERM=xterm-256color PATH="$test_path" \
+        /usr/bin/python3 -B -m unittest discover -s "$suite" "$@"
+done
+for script in bin/kitty-* bin/codex-app-server-check bin/todesk; do /bin/sh -n "$script"; done
+for script in shell/*.bash bin/code-proxy kitty/hub/pane-shell.bash extras/freecad/launch.sh; do bash -n "$script"; done
+if command -v node >/dev/null; then node --check extras/antigravity/network.mjs; fi

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Name=ToDesk
+Comment=Launch ToDesk with an empty view of removable media
+Comment[zh_CN]=为 ToDesk 隐藏可移动设备挂载目录
+Exec="@HOME@/.local/bin/todesk" --foreground
+Icon=todesk
+GenericName=ToDesk Remote Control Software
+GenericName[zh_CN]=ToDesk远程控制软件
+Keywords=todesk;
+Categories=Network;
+Type=Application
+Terminal=false

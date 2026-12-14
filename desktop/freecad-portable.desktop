@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=FreeCAD (Portable)
+Name[zh_CN]=FreeCAD（便携版）
+GenericName=CAD Application
+Comment=View and edit STEP and CAD models
+Comment[zh_CN]=查看和编辑 STEP 等 CAD 模型
+Exec="@HOME@/applications/freecad/launch.sh" --single-instance %F
+TryExec=@HOME@/applications/freecad/launch.sh
+Icon=@HOME@/applications/freecad/squashfs-root/usr/share/icons/hicolor/scalable/apps/org.freecad.FreeCAD.svg
+Terminal=false
+Categories=Graphics;Engineering;
+StartupNotify=true
+StartupWMClass=FreeCAD
+MimeType=model/step;application/x-extension-fcstd;model/stl;model/obj;model/iges;application/iges;
+Keywords=CAD;STEP;STP;3D;

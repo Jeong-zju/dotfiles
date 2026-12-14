@@ -1,0 +1,14 @@
+[Unit]
+Description=CrossPaste clipboard synchronization
+After=network-online.target graphical-session.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/opt/crosspaste/bin/crosspaste --minimize
+Restart=always
+RestartSec=10
+TimeoutStopSec=20
+
+[Install]
+WantedBy=default.target

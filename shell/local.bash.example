@@ -1,0 +1,5 @@
+# 将需要的行放在 ~/.config/dotfiles/local.bash。实际地址和个人别名留在本机。
+# export DESKTOP_PROXY_URL=http://127.0.0.1:7897
+# export KITTY_HUB_PROJECTS="$HOME/Projects"
+# alias dev='conda activate dev'
+# [[ ! -f /opt/ros/rolling/setup.bash ]] || source /opt/ros/rolling/setup.bash

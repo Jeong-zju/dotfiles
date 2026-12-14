@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+# Only the editor process and its children receive the proxy settings.
+set -eu
+proxy_url=${DESKTOP_PROXY_URL:-http://127.0.0.1:7897}
+export HTTP_PROXY="$proxy_url" HTTPS_PROXY="$proxy_url" ALL_PROXY="$proxy_url"
+export http_proxy="$proxy_url" https_proxy="$proxy_url" all_proxy="$proxy_url"
+export NO_PROXY="${DESKTOP_NO_PROXY:-localhost,127.0.0.1,::1}"
+export no_proxy="$NO_PROXY"
+exec "${CODE_BINARY:-/usr/bin/code}" "$@"
